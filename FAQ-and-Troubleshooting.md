@@ -2,7 +2,7 @@
 
 ## Why is my table not rendering?
 
-- Make sure the container selector exists before constructing `DataTable`.
+- Make sure the container selector exists before constructing `DogTable`.
 - Make sure you call `init()`.
 - Make sure `columns` is not empty.
 

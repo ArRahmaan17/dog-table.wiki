@@ -4,6 +4,8 @@ Dog Table is a lightweight vanilla JavaScript data table library for local and r
 
 Use this wiki for the full documentation set. The repository [`README.md`](../README.md) stays intentionally short so first-time visitors can understand the package and get started quickly.
 
+Current constructor: `new DogTable(container, options)`. Legacy `DataTable` remains as a compatibility alias.
+
 ## What Dog Table Covers
 
 - Local data tables with sorting, filtering, and pagination
@@ -16,6 +18,9 @@ Use this wiki for the full documentation set. The repository [`README.md`](../RE
 - Auto-refresh for remote tables with live status feedback
 
 ## Start Here
+
+- Latest site docs: [../docs.html](../docs.html)
+- Legacy v1 docs: [../docs-v1.html](../docs-v1.html)
 
 - [Getting Started](./Getting-Started.md)
 - [Configuration Reference](./Configuration-Reference.md)

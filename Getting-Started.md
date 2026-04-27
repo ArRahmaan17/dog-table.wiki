@@ -11,14 +11,14 @@ Dog Table publishes its runtime assets from `dist/`, so package consumers should
 ## Bundler Setup
 
 ```js
-import { DataTable } from "dog-table";
+import { DogTable } from "dog-table";
 import "dog-table/css";
 ```
 
 ### Minimal Example
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   data: [
     { id: 1, name: "Mochi", age: 3, status: "Ready" },
     { id: 2, name: "Pepper", age: 5, status: "Pending" },
@@ -40,9 +40,9 @@ table.init();
 <link rel="stylesheet" href="https://unpkg.com/dog-table/dist/data-table.css" />
 <div id="dogs"></div>
 <script type="module">
-  import { DataTable } from "https://unpkg.com/dog-table/dist/data-table.js";
+  import { DogTable } from "https://unpkg.com/dog-table/dist/data-table.js";
 
-  const table = new DataTable("#dogs", {
+  const table = new DogTable("#dogs", {
     data: [
       { id: 1, name: "Mochi", age: 3, status: "Ready" },
       { id: 2, name: "Pepper", age: 5, status: "Pending" },
@@ -61,10 +61,12 @@ table.init();
 ## Five-Minute Setup Checklist
 
 1. Install `dog-table`.
-2. Import `DataTable` and the CSS entry point.
+2. Import `DogTable` and the CSS entry point.
 3. Create a container element in the DOM.
 4. Pass `data` and `columns` into the constructor.
 5. Call `init()`.
+
+`DataTable` is still exported for backward compatibility, but new integrations should use `DogTable`.
 
 ## First Useful Options
 

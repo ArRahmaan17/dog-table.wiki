@@ -2,7 +2,7 @@
 
 ## Overview
 
-Dog Table keeps the public entry surface small while splitting responsibilities into focused modules. The library centers around the `DataTable` class in `src/data-table.js`, which coordinates rendering, state transitions, remote loading, themes, and plugins.
+Dog Table keeps the public entry surface small while splitting responsibilities into focused modules. The library centers around the `DogTable` class in `src/data-table.js`, which coordinates rendering, state transitions, remote loading, themes, and plugins.
 
 ## Main Parts
 
@@ -16,7 +16,7 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 
 ## Rendering Flow
 
-1. `DataTable` is constructed with a container and options.
+1. `DogTable` is constructed with a container and options.
 2. `init()` renders the base structure and binds DOM events.
 3. Plugins initialize their own optional behavior.
 4. `update()` recalculates the processed state.
@@ -31,7 +31,7 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 
 ## Plugin Model
 
-Plugins are attached during `DataTable` construction and activated only when relevant options are present. This keeps the top-level API simple without pushing every feature into one monolithic file.
+Plugins are attached during `DogTable` construction and activated only when relevant options are present. This keeps the top-level API simple without pushing every feature into one monolithic file.
 
 Notable plugin responsibilities:
 

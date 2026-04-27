@@ -3,13 +3,15 @@
 ## Constructor
 
 ```js
-const table = new DataTable(container, options);
+const table = new DogTable(container, options);
 ```
 
 - `container`: a DOM element or selector string
 - `options`: Dog Table configuration object
 
 The constructor throws when the container cannot be found.
+
+`DataTable` is still exported as a backward-compatible alias.
 
 ## Public Methods
 
@@ -40,7 +42,7 @@ The constructor throws when the container cannot be found.
 
 ## Typical Lifecycle
 
-1. Construct a `DataTable`.
+1. Construct a `DogTable`.
 2. Call `init()`.
 3. Let user interactions or public methods update state.
 4. Call `destroy()` when the table is no longer needed.

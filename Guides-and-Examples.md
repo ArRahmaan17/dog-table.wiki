@@ -3,7 +3,7 @@
 ## Remote Data
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   columns: [
     { key: "name", label: "Name" },
     { key: "age", label: "Age" },
@@ -34,7 +34,7 @@ Dog Table aborts previous in-flight requests so fast user interactions do not re
 ## Authenticated Create and Update Requests
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   rowKey: "id",
   create: true,
   remote: {
@@ -62,7 +62,7 @@ const table = new DataTable("#app", {
 ## Grouping and Row Detail
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   rowKey: "id",
   groupBy: "region",
   groupLabel(region, rows) {
@@ -98,7 +98,7 @@ Framework presets only map class names. You still need to load your framework CS
 ```js
 import { es } from "dog-table/locale/es";
 
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   language: es,
 });
 ```
@@ -115,7 +115,7 @@ Bundled locales:
 ## State Persistence
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   persistence: "url",
   persistenceKey: "user-table",
 });
@@ -126,7 +126,7 @@ Use `"local"` or `"session"` if you prefer browser storage over query-string syn
 ## Formatting
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   columns: [
     { key: "price", label: "Price", type: "money", currency: "USD" },
     { key: "joinedAt", label: "Joined", type: "datetime" },
@@ -138,7 +138,7 @@ const table = new DataTable("#app", {
 ## Selection and Export
 
 ```js
-const table = new DataTable("#app", {
+const table = new DogTable("#app", {
   selectable: true,
 });
 
