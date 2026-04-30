@@ -13,6 +13,8 @@ The constructor throws when the container cannot be found.
 
 `DataTable` is still exported as a backward-compatible alias.
 
+Internal implementation is now modular, but the public API below remains the supported integration surface.
+
 ## Public Methods
 
 - `init()`: render the table, bind events, initialize plugins, and return the table instance

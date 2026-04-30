@@ -2,14 +2,23 @@
 
 ## Overview
 
-Dog Table keeps the public entry surface small while splitting responsibilities into focused modules. The library centers around the `DogTable` class in `src/data-table.js`, which coordinates rendering, state transitions, remote loading, themes, and plugins.
+Dog Table keeps the public entry surface small while splitting responsibilities into focused modules. The public entry file `src/data-table.js` now re-exports the main controller from `src/core/DogTable.js`.
 
 ## Main Parts
 
-- `src/data-table.js`: main class, rendering pipeline, state management, event binding, and public API
+- `src/data-table.js`: public entry point
+- `src/core/DogTable.js`: main orchestrator and public API
+- `src/core/TableState.js`: state ownership, setters, and pagination constraints
+- `src/core/DataEngine.js`: filtering, sorting, pagination slicing, grouping, and cache management
+- `src/core/EventBinder.js`: DOM event registration and teardown
 - `src/core/data-fetcher.js`: remote loading, query construction, abort handling, and response mapping
+- `src/data/RemoteAdapter.js`: fetch adapter used by the controller
+- `src/renderers/TableRenderer.js`: structure, header, and body rendering
+- `src/renderers/PaginationRenderer.js`: pagination UI rendering
+- `src/renderers/MetaRenderer.js`: loading, error, meta, and toast rendering
 - `src/core/request.js`: shared request helpers for authenticated fetch, create, and update flows
 - `src/core/theme-manager.js`: theme presets and class map merging
+- `src/plugin/PluginManager.js`: plugin bootstrap and runtime lifecycle
 - `src/plugin/`: focused feature modules such as persistence, selection, export, formatting, editing, live sync, and create workflows
 - `src/locale/`: bundled translation objects
 - `src/utils/index.js`: small utilities such as escaping and debouncing
@@ -17,21 +26,33 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 ## Rendering Flow
 
 1. `DogTable` is constructed with a container and options.
-2. `init()` renders the base structure and binds DOM events.
-3. Plugins initialize their own optional behavior.
-4. `update()` recalculates the processed state.
-5. The table renders headers, body rows, loading states, errors, and pagination.
+2. `TableState`, `DataEngine`, renderers, `EventBinder`, `RemoteAdapter`, and `PluginManager` are initialized.
+3. `init()` renders the base structure and binds DOM events.
+4. Plugins initialize their own optional behavior.
+5. `update()` fetches remote data when needed, recalculates processed data, then delegates UI output to the renderer layer.
 
 ## Data Flow
 
 - Local mode reads from `options.data`.
-- Remote mode uses `DataFetcher`, which builds a URL from current table state.
-- New remote responses update `rawData` and `totalItems`.
-- Formatting, grouping, row detail, and pagination are applied before final rendering.
+- `TableState` owns mutable state such as page, search, sort, loading, and error.
+- `DataEngine` applies filtering, sorting, pagination slicing, and grouping without touching DOM.
+- Remote mode uses `RemoteAdapter`, which wraps `DataFetcher` and returns `{ rows, totalItems }`.
+- Formatting, row detail rendering, selection UI, and pagination UI are applied only in the renderer layer.
+
+## Controller Flow
+
+The intended control flow after the Phase 1 refactor is:
+
+```js
+await controller.update();
+// -> remote adapter fetches when needed
+// -> data engine processes current state
+// -> renderers paint header/body/meta/pagination
+```
 
 ## Plugin Model
 
-Plugins are attached during `DogTable` construction and activated only when relevant options are present. This keeps the top-level API simple without pushing every feature into one monolithic file.
+Plugins are attached during `DogTable` construction through `PluginManager` and activated only when relevant options are present. This keeps the top-level API simple without pushing every feature into one monolithic file.
 
 Notable plugin responsibilities:
 

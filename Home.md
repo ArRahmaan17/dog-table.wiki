@@ -57,10 +57,22 @@ src/
 ├─ data-table.js
 ├─ data-table.css
 ├─ core/
+│  ├─ DogTable.js
+│  ├─ TableState.js
+│  ├─ DataEngine.js
+│  ├─ EventBinder.js
 │  ├─ data-fetcher.js
 │  ├─ request.js
 │  └─ theme-manager.js
+├─ data/
+│  └─ RemoteAdapter.js
+├─ renderers/
+│  ├─ MetaRenderer.js
+│  ├─ PaginationRenderer.js
+│  └─ TableRenderer.js
 ├─ plugin/
+│  ├─ PluginManager.js
+│  └─ ...
 ├─ locale/
 └─ utils/
    └─ index.js
