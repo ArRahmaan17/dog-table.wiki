@@ -21,6 +21,7 @@ Current constructor: `new DogTable(container, options)`. Legacy `DataTable` rema
 
 - Latest site docs: [../docs.html](../docs.html)
 - Legacy v1 docs: [../docs-v1.html](../docs-v1.html)
+- Query cache guide: [../query-cache.html](../query-cache.html)
 
 - [Getting Started](./Getting-Started.md)
 - [Configuration Reference](./Configuration-Reference.md)

@@ -36,7 +36,7 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 - Local mode reads from `options.data`.
 - `TableState` owns mutable state such as page, search, sort, loading, and error.
 - `DataEngine` applies filtering, sorting, pagination slicing, and grouping without touching DOM.
-- Remote mode uses `RemoteAdapter`, which wraps `DataFetcher` and returns `{ rows, totalItems }`.
+- Remote mode uses `RemoteAdapter`, which wraps `DataFetcher`, aliases identical datasets in memory, and preserves pagination independently per query key.
 - Formatting, row detail rendering, selection UI, and pagination UI are applied only in the renderer layer.
 
 ## Controller Flow
