@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | `data` | `Array<object>` | `[]` | Raw row data for local tables. |
 | `columns` | `Array<object>` | `[]` | Column definitions used for rendering and behavior. |
-| `pagination` | `boolean` | `true` | Enables page slicing and the pagination controls. Set `false` to show all loaded rows. |
+| `pagination` | `boolean` | `true` | Enables page slicing and the pagination controls. Set `false` to show all loaded rows. When disabled, `paginationGuard` is ignored and DogTable prints a `console.warn`. |
 | `pageSize` | `number` | `5` | Number of rows per page. |
 | `searchable` | `boolean` | `true` | Shows or hides the built-in search input. |
 | `searchDebounce` | `number` | `250` | Delay before search updates are applied. |
