@@ -6,7 +6,7 @@ Thanks for considering a contribution to Dog Table.
 
 - Report bugs
 - Suggest features
-- Improve demos or docs
+- Improve docs
 - Submit code fixes and enhancements
 
 ## Before Opening a Pull Request
@@ -35,7 +35,7 @@ The build writes publishable assets to `dist/`. Source changes should be made in
 
 - Include a short summary of the problem and solution.
 - Mention any behavior changes, migration notes, or docs updates.
-- Add or update demos when the feature is user-facing.
+- Add or update docs when the feature is user-facing.
 
 ## Code Style
 
