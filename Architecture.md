@@ -42,6 +42,9 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 - Remote requests are deduplicated by request URL while in flight. Identical requests share the same promise; different requests can supersede stale work through the fetch abort path.
 - Formatting, row detail rendering, selection UI, and pagination UI are applied only in the renderer layer.
 - `TableRenderer` keeps keyed DOM nodes for group rows, data rows, and detail rows. It updates unchanged row order in place and falls back to a fragment rebuild when order or expansion state changes.
+- `VirtualScroller` is opt-in through `virtualScroll`; when enabled, `DogTable.renderBody()` delegates the processed display rows to a viewport renderer instead of the normal keyed body renderer.
+- `DataEngine` can use the opt-in `dataWorker` path for eligible large local datasets. The worker returns row indexes so the main thread keeps original row object references.
+- `lazyColumns` applies browser-native lazy painting hints to header/body cells for wide tables without changing the column API.
 
 ## Controller Flow
 

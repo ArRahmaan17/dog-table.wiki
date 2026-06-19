@@ -145,6 +145,25 @@ const table = new DogTable("#app", {
 
 No extra option is required. Use the pagination guard demo to verify local page changes and remote pagination guardrails together.
 
+## Virtual Scrolling
+
+Virtual scrolling is opt-in and keeps the existing rendering path as the default. Use it for large local pages or unpaginated local tables where rendering every row would be expensive.
+
+```js
+const table = new DogTable("#app", {
+  data: rows,
+  pagination: false,
+  dataWorker: { threshold: 1000 },
+  lazyColumns: true,
+  virtualScroll: {
+    rowHeight: 48,
+    bufferSize: 6,
+    maxHeight: 420,
+  },
+  columns,
+});
+```
+
 ## Formatting
 
 ```js

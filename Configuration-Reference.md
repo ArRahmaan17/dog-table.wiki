@@ -25,6 +25,9 @@
 | `persistence` | `string \| null` | `null` | Sync state with `"url"`, `"local"`, or `"session"`. |
 | `persistenceKey` | `string \| null` | `null` | Unique key for storage or URL-based persistence. |
 | `selectable` | `boolean` | `false` | Enables row selection UI. |
+| `virtualScroll` | `boolean \| object` | `false` | Enables opt-in virtual body rendering. Pass `{ rowHeight, bufferSize, maxHeight }` to tune the viewport. |
+| `dataWorker` | `boolean \| object` | `false` | Enables opt-in worker-backed local filtering/sorting for eligible large datasets. Pass `{ threshold }` to tune when the worker is used. |
+| `lazyColumns` | `boolean` | `false` | Adds browser-native lazy painting hints to header/body cells for wide tables. |
 | `hooks` | `object` | `{}` | Lifecycle and event callbacks. |
 
 ## Column Definition
