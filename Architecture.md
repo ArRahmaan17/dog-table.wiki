@@ -45,6 +45,7 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 - `VirtualScroller` is opt-in through `virtualScroll`; when enabled, `DogTable.renderBody()` delegates the processed display rows to a viewport renderer instead of the normal keyed body renderer.
 - `DataEngine` can use the opt-in `dataWorker` path for eligible large local datasets. The worker returns row indexes so the main thread keeps original row object references.
 - `lazyColumns` applies browser-native lazy painting hints to header/body cells for wide tables without changing the column API.
+- `DogTable` maintains internal `Map` caches for column lookup and row-id lookup, reducing repeated linear scans in sort, visibility, and inline-edit flows.
 
 ## Controller Flow
 
