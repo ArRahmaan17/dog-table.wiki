@@ -87,6 +87,8 @@ const table = new DogTable("#app", {
 });
 ```
 
+Group header rows and expanded detail rows are keyed internally. When row order stays the same, Dog Table updates existing DOM nodes; when grouping order or expansion state changes, it rebuilds the body through a `DocumentFragment`.
+
 ## Themes
 
 - `theme: "default"` uses the bundled stylesheet

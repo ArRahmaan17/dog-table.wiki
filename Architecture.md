@@ -41,6 +41,7 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 - Remote mode uses `RemoteAdapter`, which wraps `DataFetcher`, aliases identical datasets in memory, and preserves pagination independently per query key.
 - Remote requests are deduplicated by request URL while in flight. Identical requests share the same promise; different requests can supersede stale work through the fetch abort path.
 - Formatting, row detail rendering, selection UI, and pagination UI are applied only in the renderer layer.
+- `TableRenderer` keeps keyed DOM nodes for group rows, data rows, and detail rows. It updates unchanged row order in place and falls back to a fragment rebuild when order or expansion state changes.
 
 ## Controller Flow
 
