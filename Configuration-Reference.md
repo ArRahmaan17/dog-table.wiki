@@ -10,6 +10,7 @@
 | `pageSize` | `number` | `5` | Number of rows per page. |
 | `searchable` | `boolean` | `true` | Shows or hides the built-in search input. |
 | `searchDebounce` | `number` | `250` | Delay before search updates are applied. |
+| `fetchDebounce` | `number` | `0` | Optional delay before remote fetches run. `0` keeps immediate fetch behavior. |
 | `autoRefresh` | `number \| null` | `null` | Base polling interval for remote tables. |
 | `language` | `object` | built-in labels | Override UI text. |
 | `initialSort` | `object \| null` | `null` | Default sorting such as `{ key, direction }`. |

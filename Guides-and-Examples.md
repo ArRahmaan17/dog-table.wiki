@@ -4,6 +4,7 @@
 
 ```js
 const table = new DogTable("#app", {
+  fetchDebounce: 100,
   columns: [
     { key: "name", label: "Name" },
     { key: "age", label: "Age" },
@@ -30,6 +31,8 @@ table.init();
 ```
 
 Dog Table aborts previous in-flight requests so fast user interactions do not render stale data.
+Identical in-flight remote requests are request-key deduplicated, so repeated `update()` calls for the same URL share one network request.
+Use `fetchDebounce` when search, pagination, or external controls can change state quickly.
 
 ## Authenticated Create and Update Requests
 
@@ -123,6 +126,23 @@ const table = new DogTable("#app", {
 
 Use `"local"` or `"session"` if you prefer browser storage over query-string sync.
 
+## Pagination and Display Row Caching
+
+Pagination remains part of table state. Display-row memoization is internal and is scoped to the currently rendered row slice, so changing pages, page size, search, sort, grouping, or language still recalculates the rows that should be shown.
+
+```js
+const table = new DogTable("#app", {
+  data: rows,
+  pageSize: 10,
+  columns: [
+    { key: "id", label: "ID" },
+    { key: "name", label: "Name" },
+  ],
+});
+```
+
+No extra option is required. Use the pagination guard demo to verify local page changes and remote pagination guardrails together.
+
 ## Formatting
 
 ```js
@@ -157,3 +177,5 @@ table.exportCSV("rows.csv");
 - [demo/formatting.html](../demo/formatting.html)
 - [demo/inline-editing.html](../demo/inline-editing.html)
 - [demo/live-sync.html](../demo/live-sync.html)
+- [demo/pagination-guard.html](../demo/pagination-guard.html)
+- [demo/create-record.html](../demo/create-record.html)

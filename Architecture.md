@@ -30,13 +30,16 @@ Dog Table keeps the public entry surface small while splitting responsibilities 
 3. `init()` renders the base structure and binds DOM events.
 4. Plugins initialize their own optional behavior.
 5. `update()` fetches remote data when needed, recalculates processed data, then delegates UI output to the renderer layer.
+6. Multiple `update()` calls in the same frame share one scheduled render promise. If any queued update requires a remote fetch, the batched render keeps fetch enabled.
 
 ## Data Flow
 
 - Local mode reads from `options.data`.
 - `TableState` owns mutable state such as page, search, sort, loading, and error.
 - `DataEngine` applies filtering, sorting, pagination slicing, and grouping without touching DOM.
+- `DataEngine` memoizes display-row wrappers against the current displayed row slice and grouping inputs. This keeps page changes correct while avoiding repeated wrapper creation when the displayed rows are unchanged.
 - Remote mode uses `RemoteAdapter`, which wraps `DataFetcher`, aliases identical datasets in memory, and preserves pagination independently per query key.
+- Remote requests are deduplicated by request URL while in flight. Identical requests share the same promise; different requests can supersede stale work through the fetch abort path.
 - Formatting, row detail rendering, selection UI, and pagination UI are applied only in the renderer layer.
 
 ## Controller Flow

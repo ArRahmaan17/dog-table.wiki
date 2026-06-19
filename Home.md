@@ -50,6 +50,7 @@ Current constructor: `new DogTable(container, options)`. Legacy `DataTable` rema
 - Grouping and detail rows: [demo/grouping-detail.html](../demo/grouping-detail.html)
 - Inline editing: [demo/inline-editing.html](../demo/inline-editing.html)
 - Live sync: [demo/live-sync.html](../demo/live-sync.html)
+- Pagination guard and cache check: [demo/pagination-guard.html](../demo/pagination-guard.html)
 
 ## Source Layout
 

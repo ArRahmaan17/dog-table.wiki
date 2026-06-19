@@ -37,6 +37,10 @@ The build now generates minified assets into `dist/`. Package consumers should i
 
 Set `visible: false` on the column definition, then show it later with `toggleColumnVisibility(key, true)`.
 
+## Why did a page change show the wrong local rows?
+
+Dog Table memoizes display-row wrappers internally, but that cache is scoped to the current displayed row slice. If you see stale rows after changing pages, make sure you are running a build that includes the display-row cache fix and avoid mutating `state.rawData` directly. Use `setData()` when replacing local data.
+
 ## How do I replace the built-in labels?
 
 Pass a `language` object when creating the table, or call `setLanguage()` later.
