@@ -25,10 +25,11 @@ const table = new DogTable("#app", {
     { key: "amount", label: "Amount", type: "money" },
   ],
   filterRow: true,
+  theme: "dark",
   footerAggregates: { amount: "sum" },
 });
 
 table.init();
 ```
 
-The constructor accepts a CSS selector or element. `init()` renders the structure, binds DOM events, initializes runtime plugins, and runs the first update.
+The constructor accepts a CSS selector or element. `init()` renders the structure, binds DOM events, initializes runtime plugins, and runs the first update. If `theme` is omitted, Dog Table can read `light` or `dark` from `localStorage` or `sessionStorage`.

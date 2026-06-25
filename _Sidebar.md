@@ -1,6 +1,6 @@
 # Dog Table Wiki
 
-- [Svelte Docs App](../docs/)
+- [Current Docs](../docs.html)
 - [Legacy Docs (v1)](../docs-v1.html)
 - [Home](./Home.md)
 - [Getting Started](./Getting-Started.md)

@@ -5,6 +5,7 @@ Public methods exposed by `DogTable`:
 * `init()`, `update()`, `updateSync()`, `destroy()`
 * `fetchData()`, `fetchNow()`
 * `setData(rows)`, `setColumns(columns)`
+* `setTheme(theme, classNames)`
 * `setPage(page)`, `setPageSize(size)`
 * `setSearch(query)`, `clearSearch()`
 * `setFilters(filters)`, `setFilter(field, value)`, `clearFilters()`
@@ -39,5 +40,14 @@ DogTable.use({
 
 new DogTable("#app", {
   plugins: [MyPlugin],
+});
+```
+
+Theme runtime switching:
+
+```js
+table.setTheme("dark");
+table.setTheme("light", {
+  shell: "my-table-shell",
 });
 ```

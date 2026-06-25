@@ -9,6 +9,7 @@ Core options are defined in `src/core/DogTable.js`.
 | `pagination`, `pageSize` | Pagination control. `pagination: false` renders the full current dataset. |
 | `searchable`, `searchDebounce` | Global search toolbar and debounce timing. |
 | `filterRow`, `filterDebounce` | Header filter controls backed by `setFilters()`. |
+| `theme`, `classNames` | Built-in `light`, `dark`, `default`, `bootstrap`, and `tailwind` presets plus class-name overrides. |
 | `remote` | Remote fetch config, mapped responses, page or cursor pagination, create, and update. |
 | `persistence`, `persistenceKey` | Local/session/URL persistence for serializable state. |
 | `urlState` | Readable query string sync for search, page, pageSize, sort, filters, and hidden columns. |
@@ -36,3 +37,15 @@ remote: {
   },
 }
 ```
+
+Theme selection:
+
+```js
+new DogTable("#app", {
+  data,
+  columns,
+  theme: "dark",
+}).init();
+```
+
+When `theme` is omitted, Dog Table checks `localStorage` and then `sessionStorage` for `dog-table-theme`, `dogTableTheme`, or `theme`. Supported stored values are `light` and `dark`; an explicit constructor option overrides storage.
