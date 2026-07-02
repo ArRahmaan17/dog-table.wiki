@@ -1,5 +1,19 @@
 # Examples
 
+## Disable Global Search and Sorting
+
+```js
+new DogTable("#app", {
+  data,
+  columns,
+  searchable: false,
+  sortable: false,
+}).init();
+```
+
+These options default to `true`. Per-column `searchable: false` and
+`sortable: false` remain available when the global features are enabled.
+
 ## Filters and Views
 
 ```js
